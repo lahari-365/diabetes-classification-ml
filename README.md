@@ -1,73 +1,90 @@
 # Diabetes Classification Using Machine Learning
 
-## Project Overview
-This project predicts the likelihood of diabetes using clinical diagnostic measurements. It was completed as an individual major project during my Data Science internship at Dexterity Global.
+An individual machine-learning project completed during my Data Science internship at Dexterity Global. The project compares Logistic Regression and Random Forest models for classifying diabetes outcomes from clinical measurements.
 
-## Dataset
-The dataset, `diabetes.csv`, contains 768 records and 9 columns.
+> **Important:** This is an educational machine-learning project, not a medical diagnostic tool. Its results are not clinical validation and must not be used to make healthcare decisions.
 
-- **Target variable:** `Outcome` (1 = Diabetic, 0 = Non-Diabetic)
-- **Features include:** Glucose, Blood Pressure, BMI, Insulin, Age and other clinical measurements.
+## Project overview
 
-## Tools and Libraries
+- **Problem:** Binary classification of diabetes outcome.
+- **Dataset:** 768 records and 9 columns.
+- **Target:** `Outcome` (1 = positive class, 0 = negative class).
+- **Models:** Logistic Regression and Random Forest.
+- **Evaluation:** Accuracy, precision, recall and F1-score.
+
+## Dataset features
+
+The dataset includes Pregnancies, Glucose, BloodPressure, SkinThickness, Insulin, BMI, DiabetesPedigreeFunction, Age and Outcome.
+
+The notebook handles zero values in selected medical measurement columns (Glucose, BloodPressure, SkinThickness, Insulin and BMI) by replacing them with the respective column means.
+
+## Tools and libraries
+
 - Python
 - Jupyter Notebook
 - Pandas and NumPy
-- Scikit-learn
+- scikit-learn
 
-## Methodology
-1. Loaded and explored the dataset.
-2. Identified invalid zero values in selected medical columns: Glucose, BloodPressure, SkinThickness, Insulin and BMI.
-3. Replaced those zero values with the respective column means.
-4. Separated input features and the target variable.
-5. Split the data into 80% training and 20% testing sets.
-6. Applied `StandardScaler` to the training and testing features.
-7. Trained two classification models:
-   - Logistic Regression
-   - Random Forest Classifier
-8. Evaluated both models using accuracy, precision, recall and F1-score.
+## Workflow
 
-## Model Evaluation Results
+1. Load the CSV dataset and inspect its structure.
+2. Explore the data and check column information.
+3. Replace zero values in selected measurement columns with their column means.
+4. Separate the features (`X`) from the target (`y`).
+5. Split the data into training and testing sets using an 80:20 split (`random_state=42`).
+6. Fit `StandardScaler` on the training features and use it to transform both training and testing features.
+7. Train Logistic Regression and Random Forest classifiers.
+8. Compare the models using accuracy, precision, recall and F1-score.
 
-| Model | Accuracy | Precision | Recall | F1-Score |
+## Model evaluation
+
+The following values are taken from the executed notebook output.
+
+| Model | Accuracy | Precision | Recall | F1-score |
 |---|---:|---:|---:|---:|
 | Logistic Regression | 75.32% | 66.67% | 61.82% | 64.15% |
 | Random Forest | 75.32% | 65.45% | 65.45% | 65.45% |
 
-## Results and Comparison
-- Both models achieved the same accuracy of **75.32%**.
-- Logistic Regression achieved slightly higher precision (**66.67%**).
-- Random Forest achieved higher recall (**65.45%**) and F1-score (**65.45%**).
-- Therefore, Random Forest performed better on recall and F1-score in this experiment, while Logistic Regression had the higher precision.
+Both models achieved the same accuracy on this test split. Logistic Regression had higher precision, while Random Forest had higher recall and F1-score in this experiment.
 
-These results describe this project's test-set evaluation; they should not be interpreted as clinical validation or as a diagnostic tool.
+## How to run the project
 
-## My Contribution
-I completed the project individually, with guidance from my internship trainer and by referring to tutorials and online learning resources. My work included:
-- Dataset loading and exploration.
-- Data cleaning and preprocessing.
-- Handling invalid zero values.
-- Train-test splitting and feature scaling.
-- Implementing Logistic Regression and Random Forest.
-- Calculating and comparing evaluation metrics.
-- Troubleshooting implementation errors.
+1. Clone or download this repository.
+2. Install the dependencies:
 
-## Key Learnings
-- Practical data cleaning and preprocessing.
-- Implementing and comparing classification algorithms.
-- Understanding accuracy, precision, recall and F1-score.
-- Using evaluation results to compare model performance.
-- Debugging errors during model development.
+   ```bash
+   pip install -r requirements.txt
+   ```
 
-## Repository Files
-- `diabetes.ipynb` — Jupyter Notebook containing the project implementation.
-- `diabetes.csv` — Dataset.
-- `diabetes.pdf` — Project report.
-- `requirements.txt` — Python dependencies.
+3. Open `diabetes.ipynb` in Jupyter Notebook.
+4. Make sure `diabetes.csv` is in the same project folder.
+5. Run the notebook cells from top to bottom.
+
+## Repository contents
+
+- `diabetes.ipynb` — notebook containing data preparation, model training and evaluation.
+- `diabetes.csv` — dataset used by the notebook.
+- `diabetes.pdf` — project report.
+- `requirements.txt` — Python package dependencies.
+- `.gitignore` — excludes common local and generated files from Git.
+
+## My contribution
+
+I completed this as an individual project with guidance from my internship trainer and by referring to learning resources. My work included data exploration, data cleaning and preprocessing, train-test splitting, feature scaling, implementing the two classifiers, evaluating their performance and comparing the results.
+
+## Key learnings
+
+- Cleaning and preprocessing tabular data.
+- Preparing training and testing datasets.
+- Applying feature scaling without fitting the scaler on the test data.
+- Training and comparing classification models.
+- Interpreting accuracy, precision, recall and F1-score.
+- Troubleshooting implementation issues.
 
 ## Author
+
 **Mellam Lahari**
 
 - GitHub: [lahari-365](https://github.com/lahari-365)
 - LinkedIn: [lahari-mellam](https://www.linkedin.com/in/lahari-mellam)
-- Internship: Data Science, Dexterity Global
+- Internship: Data Science — Dexterity Global
